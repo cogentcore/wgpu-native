@@ -21,7 +21,11 @@ test harness is submitted separately.
 
 By @inner-daemons in [#594](https://github.com/gfx-rs/wgpu-native/pull/594), with review fixes (native extension enums, 64-bit flag types, experimental feature naming aligned with wgpu 30, contiguous native SType values, BLAS size-descriptor kind inference, iOS `UIView` surface source) by @matthargett.
 
+### Fixed
+- Render pipelines can be created on 32-bit Windows, by a [fork of wgpu 31.0.1](https://github.com/cogentcore/wgpu/tree/v31-cogent) with a fix for [gfx-rs/wgpu#11520](https://github.com/gfx-rs/wgpu/issues/11520). Nothing changes on other platforms.
+
 ### Added
+- `make package` works on FreeBSD (with `gmake`).
 - `WGPUDeviceExtras` now exposes `DeviceDescriptor::memory_hints` via `memoryHints` (`WGPUMemoryHints`: `Performance`/`MemoryUsage`/`Manual` with a block-size range); zero-initialized keeps the previous behavior. By @RubyBit in [#619](https://github.com/gfx-rs/wgpu-native/pull/619).
 - Support OpenHarmonyOS raw-window-handle. By @richerfu in [#626](https://github.com/gfx-rs/wgpu-native/pull/626).
 

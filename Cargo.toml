@@ -159,3 +159,18 @@ bindgen = "0.72"
 [profile.release]
 codegen-units = 1
 lto = true
+
+# wgpu 31.0.1 with the fix for render pipelines on 32-bit Windows, until it is in a release:
+# https://github.com/gfx-rs/wgpu/issues/11520
+[patch.crates-io]
+naga = { git = "https://github.com/cogentcore/wgpu", rev = "2916b56df73e930a41666447ea135f8507877cb8" }
+naga-types = { git = "https://github.com/cogentcore/wgpu", rev = "2916b56df73e930a41666447ea135f8507877cb8" }
+wgpu-core = { git = "https://github.com/cogentcore/wgpu", rev = "2916b56df73e930a41666447ea135f8507877cb8" }
+wgpu-core-deps-apple = { git = "https://github.com/cogentcore/wgpu", rev = "2916b56df73e930a41666447ea135f8507877cb8" }
+wgpu-core-deps-emscripten = { git = "https://github.com/cogentcore/wgpu", rev = "2916b56df73e930a41666447ea135f8507877cb8" }
+wgpu-core-deps-linux-android-bsd = { git = "https://github.com/cogentcore/wgpu", rev = "2916b56df73e930a41666447ea135f8507877cb8" }
+wgpu-core-deps-windows = { git = "https://github.com/cogentcore/wgpu", rev = "2916b56df73e930a41666447ea135f8507877cb8" }
+wgpu-hal = { git = "https://github.com/cogentcore/wgpu", rev = "2916b56df73e930a41666447ea135f8507877cb8" }
+wgpu-naga-bridge = { git = "https://github.com/cogentcore/wgpu", rev = "2916b56df73e930a41666447ea135f8507877cb8" }
+wgpu-sync = { git = "https://github.com/cogentcore/wgpu", rev = "2916b56df73e930a41666447ea135f8507877cb8" }
+wgpu-types = { git = "https://github.com/cogentcore/wgpu", rev = "2916b56df73e930a41666447ea135f8507877cb8" }

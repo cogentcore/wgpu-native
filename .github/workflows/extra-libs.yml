@@ -1,0 +1,70 @@
+# Builds the libraries that were replaced in or added to an existing release:
+# 32-bit Windows, and FreeBSD on x86_64, which is also tested with the Go bindings.
+
+name: Extra libs
+
+env:
+  CI_RUST_VERSION: "1.97.1"
+  WGPU_NATIVE_VERSION: v31.0.1.0-cogent.1
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [extra-libs]
+
+permissions: {}
+
+jobs:
+  windows-i686:
+    runs-on: windows-latest
+    env:
+      TARGET: i686-pc-windows-msvc
+      ARCHIVE_NAME: wgpu-windows-i686-msvc
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+          fetch-depth: 0
+      - name: Install Rust toolchain
+        uses: cwfitzgerald/repo-common/.github/actions/install-rust@trunk
+        with:
+          version: ${{ env.CI_RUST_VERSION }}
+          targets: ${{ env.TARGET }}
+      - name: Build
+        run: make package
+        shell: bash
+      - uses: actions/upload-artifact@v7
+        with:
+          path: dist
+          name: ${{ env.ARCHIVE_NAME }}
+
+  freebsd-x86_64:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+          fetch-depth: 0
+      - name: Build and test
+        uses: vmactions/freebsd-vm@v1
+        with:
+          usesh: true
+          envs: "WGPU_NATIVE_VERSION"
+          prepare: pkg install -y rust llvm19 gmake zip git bash go127 mesa-dri vulkan-loader
+          run: |
+            set -e
+            uname -a
+            rustc --version
+            git config --global --add safe.directory "$PWD"
+            export LIBCLANG_PATH=/usr/local/llvm19/lib ARCHIVE_NAME=wgpu-freebsd-x86_64
+            gmake package
+            git clone --depth 1 -b wgpu-v31 https://github.com/rcoreilly/webgpu /tmp/webgpu
+            export CGO_CFLAGS="-O2 -I$PWD/ffi -I$PWD/ffi/webgpu-headers"
+            export CGO_LDFLAGS="-L$PWD/target/release -l:libwgpu_native.a -lm -lpthread"
+            cd /tmp/webgpu
+            PATH=/usr/local/go127/bin:$PATH go test -v ./wgpu
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          path: dist
+          name: wgpu-freebsd-x86_64

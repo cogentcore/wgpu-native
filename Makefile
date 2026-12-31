@@ -25,6 +25,9 @@ else
 	ifeq ($(UNAME_S),Darwin)
 		OS_NAME=macos
 	endif
+	ifeq ($(UNAME_S),FreeBSD)
+		OS_NAME=freebsd
+	endif
 endif
 
 MKDIR_CMD:=mkdir -p
@@ -64,7 +67,7 @@ package: lib-native lib-native-release
 		cp ./ffi/webgpu-headers/webgpu.yml            dist/$$ARCHIVEDIR/wgpu-native-meta; \
 		cp ./ffi/webgpu-headers/webgpu.h              dist/$$ARCHIVEDIR/include/webgpu; \
 		cp ./ffi/wgpu.h                               dist/$$ARCHIVEDIR/include/webgpu; \
-		if [ $(OS_NAME) = linux ]; then \
+		if [ $(OS_NAME) = linux ] || [ $(OS_NAME) = freebsd ]; then \
 			cp ./$$LIBDIR/libwgpu_native.so           dist/$$ARCHIVEDIR/lib; \
 			cp ./$$LIBDIR/libwgpu_native.a            dist/$$ARCHIVEDIR/lib; \
 		fi; \
