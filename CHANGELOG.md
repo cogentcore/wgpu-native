@@ -23,6 +23,7 @@ By @inner-daemons in [#594](https://github.com/gfx-rs/wgpu-native/pull/594), wit
 
 ### Fixed
 - Render pipelines can be created on 32-bit Windows, by a [fork of wgpu 31.0.1](https://github.com/cogentcore/wgpu/tree/v31-cogent) with a fix for [gfx-rs/wgpu#11520](https://github.com/gfx-rs/wgpu/issues/11520). Nothing changes on other platforms.
+- Apps no longer crash in the iOS simulator when they request a device, by the same fork, with [gfx-rs/wgpu#11209](https://github.com/gfx-rs/wgpu/pull/11209). Nothing changes on devices.
 
 ### Added
 - `make package` works on FreeBSD (with `gmake`).
